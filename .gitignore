@@ -1,0 +1,22 @@
+# ===== Node / React (client) =====
+node_modules/
+client/node_modules/
+dist/
+client/dist/
+.vite/
+
+# ===== Java / Maven (server) =====
+server/target/
+*.class
+
+# ===== IDE / OS =====
+.idea/
+*.iml
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
+
+# ===== Logs =====
+*.log
+npm-debug.log*

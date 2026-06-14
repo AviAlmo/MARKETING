@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+   PredictPoints — פלטפורמת שוק תחזיות לימודית בסגנון Polymarket
+  ============================================================================
+  גרסת דפדפן עצמאית (ללא כסף אמיתי, נקודות וירטואליות בלבד).
+  הלוגיקה האלגוריתמית (מנוע תמחור LMSR, ארנק, עסקאות, הכרעה, מדד אמינות)
+  ממומשת ב-JavaScript ונשמרת ב-localStorage שמשמש כ"בסיס נתונים".
+  עדכוני "זמן אמת" ממומשים באמצעות BroadcastChannel (מקביל רעיוני ל-SSE).
+
+  קבצים:
+    store.js   – שכבת הנתונים (ישויות + שמירה ב-localStorage + נתוני זרע)
+    engine.js  – מנוע התמחור LMSR + מסחר + הכרעה + מדד אמינות
+    app.js     – ממשק המשתמש, ניתוב, גרפים, אירועים חיים
+  ============================================================================
+-->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PredictPoints — שוק תחזיות חכם</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- כותרת עליונה: לוגו, ניווט, ויתרת הארנק של המשתמש המחובר -->
+  <header id="topbar" class="topbar hidden">
+    <div class="brand" data-route="#/markets">
+      <span class="logo-dot"></span> PredictPoints
+      <span class="brand-sub">שוק תחזיות לימודי</span>
+    </div>
+    <nav id="mainnav" class="mainnav"></nav>
+    <div id="userbox" class="userbox"></div>
+  </header>
+
+  <!-- פס תזכורת: נקודות וירטואליות בלבד (דרישת המסמך) -->
+  <div id="virtual-banner" class="virtual-banner hidden">
+    ⚠️ מערכת הדגמה — <b>נקודות וירטואליות בלבד</b>. אין כסף אמיתי, הפקדות או משיכות.
+  </div>
+
+  <!-- אזור התוכן הראשי שאליו מוזרק כל מסך לפי הניתוב -->
+  <main id="app" class="app"></main>
+
+  <!-- חלון קופץ (Toast) להודעות קצרות -->
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    PredictPoints · פרויקט לימודי · מנוע תמחור LMSR · נתונים נשמרים מקומית בדפדפן
+  </footer>
+
+  <!-- סדר הטעינה חשוב: קודם הנתונים, אחר כך המנוע, ולבסוף ממשק המשתמש -->
+  <script src="store.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

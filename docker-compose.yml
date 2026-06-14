@@ -1,0 +1,50 @@
+# ============================================================================
+#  docker-compose.yml — הרצת כל המערכת ללא התקנת JDK/Maven/MySQL/Node מקומית.
+#  שירותים: mysql (בסיס נתונים), server (Java/Spring Boot), client (React+nginx).
+#
+#  הפעלה:   docker compose up --build
+#  כתובות:  לקוח → http://localhost:5173   |   שרת → http://localhost:8080
+#  עצירה:   docker compose down   (להוספת ‎-v ימחק גם את נתוני ה-DB)
+# ============================================================================
+services:
+
+  # ---------- בסיס הנתונים ----------
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: predictpoints
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:                       # השרת יעלה רק אחרי ש-MySQL מוכן
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ---------- שרת Java ----------
+  server:
+    build: ./server
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      # Spring קורא משתני סביבה אלה ודורס בהם את application.properties
+      SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/predictpoints?createDatabaseIfNotExist=true&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true"
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    ports:
+      - "8080:8080"
+
+  # ---------- לקוח React (מוגש דרך nginx) ----------
+  client:
+    build: ./client
+    depends_on:
+      - server
+    ports:
+      - "5173:80"
+
+volumes:
+  mysql_data:
